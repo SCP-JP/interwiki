@@ -22,6 +22,7 @@ export function createResizeIframe(site, frameId, debounceTime) {
   // Trim leading slashes from frame ID
   frameId = frameId.replace(/^\/+/, "");
 
+  var lastHeight;
   var resize = function (height) {
     if (height == null) {
       // Measure from the top of the document to the iframe container to get the document height
@@ -31,19 +32,20 @@ export function createResizeIframe(site, frameId, debounceTime) {
       // Brute-force past any subpixel issues
       if (height) height += 1;
     }
+    if (height === lastHeight) return;
+
+    // Wikidot reads the hash only on load. Change the query to reload the
+    // helper and replace its history entry so Back still leaves the article.
     var newResizerSrc =
       site +
-      "/common--javascript/resize-iframe.html?" +
+      "/common--javascript/resize-iframe.html?h=" +
+      height +
       "#" +
       height +
       "/" +
       frameId;
-    if (resizer.src !== newResizerSrc) {
-      resizer.src = "about:blank";
-      setTimeout(function () {
-        resizer.src = newResizerSrc;
-      }, 50);
-    }
+    resizer.contentWindow.location.replace(newResizerSrc);
+    lastHeight = height;
   };
 
   return debounce(resize, debounceTime);
