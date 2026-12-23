@@ -87,8 +87,9 @@ function normaliseUrl(url) {
  * called for each found translation.
  */
 function parseTranslations(response, currentBranch, branches, addLink) {
+  // Crom uses HTTP for lookup keys, but readers should follow HTTPS links.
   function url(page) {
-    return page.url;
+    return page.url.replace(/^http:/, "https:");
   }
   var original = null;
   var translations = [];
@@ -97,7 +98,7 @@ function parseTranslations(response, currentBranch, branches, addLink) {
   translations = translations.concat(response.translations.map(url));
   // Extract translations of this page's translation root
   if (response.translationOf) {
-    original = response.translationOf.url;
+    original = url(response.translationOf);
     translations.push(original);
     translations = translations.concat(
       response.translationOf.translations.map(url)
@@ -106,12 +107,11 @@ function parseTranslations(response, currentBranch, branches, addLink) {
 
   translations.forEach(function (translation) {
     // Do not add this translation if it is from the current branch
-    var fromCurrentBranch =
-      translation.indexOf(normaliseUrl(currentBranch.url)) === 0;
+    var fromCurrentBranch = translation.indexOf(currentBranch.url) === 0;
     if (fromCurrentBranch) return;
 
     var targetBranchLang = Object.keys(branches).find(function (branchLang) {
-      return translation.indexOf(normaliseUrl(branches[branchLang].url)) === 0;
+      return translation.indexOf(branches[branchLang].url) === 0;
     });
     if (!targetBranchLang) {
       // Crom may support unofficial/unconfigured branches

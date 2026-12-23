@@ -34,6 +34,13 @@ export var scpBranches = {
     id: "1269857",
     category: "",
   },
+  id: {
+    name: "Bahasa Indonesia",
+    head: "Dalam bahasa lain",
+    url: "https://scp-id.wikidot.com/",
+    id: "4416372",
+    category: "",
+  },
   int: {
     name: "International",
     head: "Languages",
@@ -65,7 +72,7 @@ export var scpBranches = {
   pl: {
     name: "Polski",
     head: "W innych językach",
-    url: "http://scp-pl.wikidot.com/",
+    url: "https://scp-pl.wikidot.com/",
     id: "647733",
     category: "",
   },
@@ -86,7 +93,7 @@ export var scpBranches = {
   es: {
     name: "Español",
     head: "En otros idiomas",
-    url: "http://lafundacionscp.wikidot.com/",
+    url: "https://lafundacionscp.wikidot.com/",
     id: "560484",
     category: "",
   },
